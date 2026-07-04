@@ -1,6 +1,7 @@
 ---
-date: 2026-06-21T11:43:12
+date: 2026-06-21
 title: "NixOS, sops-nix and age keys"
+tags: ["nixos", "sops", "secrets", "age"]
 ---
 
 Heavily based on this epic [blog post](https://michael.stapelberg.ch/posts/2025-08-24-secret-management-with-sops-nix/) by Michael Stapelberg.
@@ -11,7 +12,7 @@ My nixos config is also based on the [youtube playlist](https://www.youtube.com/
 
 My nixos config repo structure.
 
-```
+```text
 .
 ├── flake.lock
 ├── flake.nix
@@ -44,7 +45,7 @@ cat /etc/ssh/ssh_host_ed25519_key.pub | nix run nixpkgs#ssh-to-age
 ```
 
 This will print something like `age1rcjyvm3d2ythis7tj4zagwu9riswlk7ynotav7fmrealzd6zkeyqmz3jky`.
-Rerunning it will always print the same key because its based on `/etc/ssh/ssh_host_ed25519_key.pub`.
+Rerunning it will always print the same key because it's based on `/etc/ssh/ssh_host_ed25519_key.pub`.
 
 Create `.sops.yaml` in your nix configuration repo.
 
@@ -73,7 +74,7 @@ Content of my unencrypted `example.yml`.
 api-key: hello i use arch btw
 ```
 
-## Edit secret on server.
+## Edit secret on server
 
 What i came up with was
 
@@ -90,7 +91,7 @@ nix-shell -p sops ssh-to-age
 SOPS_AGE_KEY_CMD="sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key" sops ./hosts/nixos-server/secrets/example.yml
 ```
 
-Your `$EDITOR` will be openend and you can edit the secret.
+Your `$EDITOR` will be opened and you can edit the secret.
 
 ## Multiple secret files
 
@@ -110,7 +111,7 @@ example_key_level1:
 
 ## Add sops-nix to nixos
 
-Now lets add sops-nix to our nixos configuration.
+Now let's add sops-nix to our nixos configuration.
 
 ### flake.nix
 
@@ -187,7 +188,7 @@ The secrets are now available under `/run/secrets`.
 sudo cat /run/secrets/api-key
 ```
 
-```
+```text
 hello i use arch btw
 ```
 
@@ -195,6 +196,6 @@ hello i use arch btw
 sudo cat /run/secrets/example_key_level1/example_key_level2/example_key_level3
 ```
 
-```
+```text
 value-in-3
 ```

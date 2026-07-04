@@ -1,6 +1,7 @@
 ---
-date: 2026-06-20T09:44:23
+date: 2026-06-20
 title: "Hello World"
+tags: ["meta"]
 ---
 
 Welcome to my new Hugo blog! This is my first post.

@@ -1,6 +1,7 @@
 ---
 date: 2026-06-25
 title: "(Not) Building nix configuration on arch linux"
+tags: ["nixos", "arch-linux", "nix"]
 ---
 
 This post shows you how I am (not) building my nix configurations on my arch linux host.
@@ -15,7 +16,7 @@ Then start nix-daemon: `systemctl start nix-daemon`.
 
 Navigate to your nixos configuration when running the next commands.
 
-```
+```shell
 nix --extra-experimental-features nix-command --extra-experimental-features flakes flake update --commit-lock-file
 ```
 
@@ -23,13 +24,13 @@ nix --extra-experimental-features nix-command --extra-experimental-features flak
 
 List available nixosConfigurations:
 
-```
+```shell
 nix --extra-experimental-features nix-command --extra-experimental-features flakes flake show
 ```
 
 Build
 
-```
+```shell
 nix --extra-experimental-features nix-command --extra-experimental-features flakes build .#nixosConfigurations.nixos-system.config.system.build.toplevel
 ```
 
@@ -43,9 +44,9 @@ I did not try that as I abandoned the idea to build on my arch linux host.
 
 When writing and trying this I came to the conclusion to just keep my old setup and not do the above workflow.
 
-My old workflow is to git push my nix configuration to each vm and then rebuild switch on the vm.
+My old workflow is to git push my nix configuration to each vm and then rebuild switch on the vm. I automated this with a script, see [NixOS VMs update script](../2026-06-26-nixos-update-script/).
 
-Its more secure because no nix flake input code ever runs on my arch linux host.
+It's more secure because no nix flake input code ever runs on my arch linux host.
 
 I also don't have to install nix at all on the host.
 
