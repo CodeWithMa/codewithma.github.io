@@ -15,7 +15,7 @@ Searching the internet I did not find a simple command right away so I wrote a s
 
 ## Rust program
 
-The git repo is [here](https://codeberg.org/CodeWithMa/clone-structure).
+The git repo is [here](https://github.com/CodeWithMa/clone-structure).
 
 You call it this way:
 
