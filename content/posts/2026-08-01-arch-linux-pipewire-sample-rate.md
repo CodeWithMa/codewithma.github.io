@@ -26,7 +26,7 @@ context.properties = {
 
 ## Test it
 
-First logout and login after changing `~/.config/pipewire/pipewire.conf.d/sample-rate.conf`!
+Restart pipewire with `systemctl --user restart pipewire.service` after changing `~/.config/pipewire/pipewire.conf.d/sample-rate.conf`!
 
 ### Option 1
 
